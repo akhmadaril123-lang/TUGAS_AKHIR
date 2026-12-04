@@ -45,6 +45,18 @@
     text-decoration: none;
 }
 
+.nav-links, .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a, .login-btn {
+  text-decoration: none;
+  color: #475569;
+  font-size: 14px;
+}
+
 .nav-links a.router-link-active {
     color:#2563eb;
     font-weight:700;
