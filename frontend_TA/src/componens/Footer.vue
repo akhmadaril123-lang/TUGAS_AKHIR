@@ -12,7 +12,7 @@
     </footer>
 </template>
 
-<style scooped>
+<style scoped>
 .footer {
     background :#1e293b;
     color: white;
