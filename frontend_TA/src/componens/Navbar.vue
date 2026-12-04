@@ -2,12 +2,13 @@
 <template>
     <nav class="navbar">
         <div class="nav-container">
-            <Router-link to ="/" class="logo">
+            <Routerlink to ="/" class="logo">
                 Lost and Found
-            </Router-link>
+            </Routerlink>
 
             <div class="nav-links">
-                <Router-link to ="/lost">Barang Hilang</Router-link>
+                <Routerlink to ="/lost">Barang Hilang</Routerlink>
+                
             </div>
         </div>
     </nav>
