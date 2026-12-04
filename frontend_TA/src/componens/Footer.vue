@@ -10,4 +10,28 @@
             </p>
         </div>
     </footer>
-    </template>
+</template>
+
+<style scooped>
+.footer {
+    background :#1e293b;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer h2 {
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #cbd5e1;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 14px;
+}
+</style>
