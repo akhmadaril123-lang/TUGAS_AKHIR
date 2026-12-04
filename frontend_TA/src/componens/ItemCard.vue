@@ -39,3 +39,16 @@ defineProps({
     }
 })
 </script>
+
+<style scoped>
+.item-card {
+    background: white;
+    border:1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+.item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #00000010;
+}
