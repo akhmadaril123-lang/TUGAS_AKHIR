@@ -9,6 +9,18 @@
                     Berikut daftar barang yang telah ditemukan. Siapa tahu salah satunya adalah milikmu!
                 </p>
             </section>
+
+            <section class="search-section">
+                <input
+                    v-model="search"
+                    type="text"
+                    placeholder="Cari nama barang atau lokasi..."
+                />
+            </section>
+
+            <select v-mode="selectedCategoty">
+                
+            </select>
         </main>
 
     </div>
