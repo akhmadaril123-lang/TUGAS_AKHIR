@@ -1,4 +1,10 @@
+<script setup lang="ts">
+import ItemCard from '@/componens/ItemCard.vue';
+
+</script>
+
 <template>
+    
     <div class="found-page">
         <navbar />
         <main class="container">
@@ -16,11 +22,35 @@
                     type="text"
                     placeholder="Cari nama barang atau lokasi..."
                 />
-            </section>
-
+  <!-- option kategori -->
             <select v-mode="selectedCategoty">
-                
+                <option value="all">Semua Barang</option>
+                <option value="elektronik">Elektronik</option>
+                <option value="aksesoris">Aksesoris</option>
+                <option value="lainnya">lainnya</option>
             </select>
+        </section>
+
+        <section class=" item-section">
+            <div class="section heading">
+
+                <div>
+                    <h2>Daftar Barang ditemukan</h2>
+                    <p>{{ filteredItem.length }} barang ditemukan</p>
+                </div>
+            </div>
+
+            <div v-if="filteredItems.length" class="item-grid">
+                <ItemCard
+                  v-for="item in filteredItems"
+                  :key="item.id"
+                  :item="item"
+                  />
+            </div>
+
+        </section>
+
+        
         </main>
 
     </div>
