@@ -1,0 +1,35 @@
+<template>
+    <div>
+        <Navbar />
+
+        <main class="hero">
+
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="tag">Lost & Found Platform</span>
+
+                    <h1>
+                        Kehilangan Sesuatu?
+                        <span>Kami Bantu Temukan</span>
+                    </h1>
+
+                    <p>
+                        PlatForm pencarian barang hilang dan temukan 
+                        barangmu kembali dengan lebih mudah.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <RouterLink to="/lost" class="btn-primary">
+                            Cari barang
+                        </RouterLink>
+
+                        <RouterLink to="/report" class="btn-secindary">
+                            Laporkan Barang
+                        </RouterLink>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</template>
