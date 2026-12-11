@@ -29,6 +29,9 @@
                     </div>
                 </div>
 
+                <div class="hero-illustration">
+                </div>
+
             </section>
         </main>
     </div>
