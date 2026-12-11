@@ -74,5 +74,8 @@
 
             </section>
         </main>
+        <footer>
+            <p>© 2026 FindIt - Lost and Found Platform</p>
+        </footer>
     </div>
 </template>
