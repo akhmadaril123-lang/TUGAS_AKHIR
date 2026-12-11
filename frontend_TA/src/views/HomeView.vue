@@ -33,6 +33,23 @@
                 </div>
 
             </section>
+            
+            <section class="stats">
+                <div>
+                    <h2>120+</h2>
+                    <p>Total Laporan</p>
+                </div>
+
+                <div>
+                    <h2>75+</h2>
+                    <p>Barang ditemukan</p>
+                </div>
+
+                <div>
+                    <h2>45+</h2>
+                    <p>Barang dikembalikan</p>
+                </div>
+            </section>
         </main>
     </div>
 </template>
