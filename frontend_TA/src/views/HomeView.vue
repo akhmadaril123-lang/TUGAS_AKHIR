@@ -79,3 +79,8 @@
         </footer>
     </div>
 </template>
+
+<script setup lang="ts">
+import Navbar from '../componens/Navbar.vue'
+import ItemCard from '../componens/ItemCard.vue'
+</script>
