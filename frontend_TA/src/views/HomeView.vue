@@ -83,4 +83,36 @@
 <script setup lang="ts">
 import Navbar from '../componens/Navbar.vue'
 import ItemCard from '../componens/ItemCard.vue'
+
+interface Item {
+    id: number
+    name: string
+    location: string
+    date: string
+    type: 'lost' | 'found'
+}
+
+const items: Item[] = [
+    {
+    id: 1,
+    name: 'Dompet Hitam',
+    location: 'Area Parkir Kampus',
+    date: '1 Desember 2026',
+    type: 'lost'
+  },
+  {
+    id: 2,
+    name: 'Botol Minum',
+    location: 'Perpustakaan',
+    date: '2 Desember 2026',
+    type: 'found'
+  },
+  {
+    id: 3,
+    name: 'Earphone Wireless',
+    location: 'Ruang Kelas',
+    date: '2 Desember 2026',
+    type: 'lost'
+  }
+]
 </script>
