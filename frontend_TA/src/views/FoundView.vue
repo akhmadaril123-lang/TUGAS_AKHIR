@@ -4,6 +4,7 @@
         <Navbar />
 
         <main class="container">
+        
             <section class="page-header">
                 <span class="tag">FOUND ITEMS</span>
                 <h1>Barang Ditemukan</h1>
