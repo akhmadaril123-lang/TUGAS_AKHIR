@@ -99,7 +99,7 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
 import { useRouter } from 'vue-router'
-import Navbar from '../components/Navbar.vue'
+import Navbar from '../componens/Navbar.vue'
 
 const router = useRouter()
 
