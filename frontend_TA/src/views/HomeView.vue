@@ -3,7 +3,7 @@
     <div>
         <Navbar />
 
-        <main class="hero">
+        <main class="container">
 
             <section class="hero">
                 <div class="hero-content">
