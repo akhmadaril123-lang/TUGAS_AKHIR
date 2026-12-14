@@ -31,8 +31,9 @@
                 </div>
 
                 <div class="hero-illustration">
+                    
+                    <span></span>
                 </div>
-
             </section>
             
             <section class="stats">

@@ -33,25 +33,25 @@
 
 <script setup>
 defineProps({
-    item: {
-        type: Object,
-        required: true
-    }
+  item: {
+    type: Object,
+    required: true
+  }
 })
 </script>
 
 <style scoped>
 .item-card {
-    background: white;
-    border:1px solid #e5e7eb;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: 0.2s;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.2s;
 }
 
 .item-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px #00000010;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #00000010;
 }
 
 .item-image {
@@ -65,9 +65,9 @@ defineProps({
 }
 
 .item-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .status {
@@ -82,29 +82,30 @@ defineProps({
 }
 
 .status.found {
-    background: #dcfce7;
-    color: #15803d;
+  background: #dcfce7;
+  color: #15803d;
 }
 
 .item-content {
-    padding: 18px;
+  padding: 18px;
 }
 
 .item-content h3 {
-    margin: 0 0 12px;
-    color: #1e293b;
+  margin: 0 0 12px;
+  color: #1e293b;
 }
 
 .item-content p {
-    color :#64748b;
-    font-size: 14px;
+  color: #64748b;
+  font-size: 13px;
 }
+
 .detail-btn {
-    display: inline-block;
-    margin-top: 10px;
-    color:#2563eb;
-    font-weight:600;
-    text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 </style>
