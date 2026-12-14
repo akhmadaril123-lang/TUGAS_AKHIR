@@ -9,7 +9,7 @@
         <p>Isi formulir berikut untuk melaporkan barang hilang atau ditemukan.</p>
       </div>
 
-      <form class="report-form" @submit.prevent="submitReport">
+      <form class="report-form">
 
         <div class="form-group">
           <label>Jenis Laporan</label>
@@ -80,21 +80,21 @@
 
 <script setup lang="ts">
 import { reactive } from 'vue'
-import Navbar from '../components/Navbar.vue'
-import {onMounted, ref } from 'vue'
-import { getItems, createItem, type Item } from '../api.ts'
+import Navbar from '../componens/Navbar.vue'
+// import {onMounted, ref } from 'vue'
+// import { getItems, createItem, type Item } from '../api.ts'
 
-const items = ref<Item[]>([])
-const errorMessage = ref('')
+// const items = ref<Item[]>([])
+// const errorMessage = ref('')
 
-onMounted(async () => {
-  try {
-    items.value = await getItems()
-  } catch (error) {
-    errorMessage.value =
-      error instanceof Error ? error.message : 'Gagal memuat data'
-  }
-})
+// onMounted(async () => {
+//   try {
+//     items.value = await getItems()
+//   } catch (error) {
+//     errorMessage.value =
+//       error instanceof Error ? error.message : 'Gagal memuat data'
+//   }
+// })
 
 
 const form = reactive({
@@ -106,22 +106,22 @@ const form = reactive({
   contact: ''
 })
 
-async function submitReport() {
-  try {
-    await createItem({
-      name: form.name,
-      location: form.location,
-      date: form.date,
-      type: form.type as 'lost' | 'found',
-      description: form.description,
-      contact: form.contact
-    })
+// async function submitReport() {
+//   try {
+//     await createItem({
+//       name: form.name,
+//       location: form.location,
+//       date: form.date,
+//       type: form.type as 'lost' | 'found',
+//       description: form.description,
+//       contact: form.contact
+//     })
 
-    alert('Laporan berhasil dikirim!')
-  } catch (error) {
-    alert(error instanceof Error ? error.message : 'Gagal mengirim laporan')
-  }
-}
+//     alert('Laporan berhasil dikirim!')
+//   } catch (error) {
+//     alert(error instanceof Error ? error.message : 'Gagal mengirim laporan')
+//   }
+// }
 </script>
 
 <style scoped>

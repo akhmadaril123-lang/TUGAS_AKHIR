@@ -8,27 +8,27 @@ import DashboardView from '../views/DashboardView.vue'
 
 const routes = [
     {
-        path: '/H',
+        path: '/',
         component : HomeView
     },
     {
-        path: '/F',
+        path: '/',
         component : FoundView
     },
     {
-        path: '/L',
+        path: '/',
         component : LoginView
     },
     {
-        path: '/R',
+        path: '/',
         component : RegisterView
     },
     {
-        path: '/Report',
+        path: '/',
         component : ReportView
     },
     {
-        path: '/Dashboard',
+        path: '/',
         component : DashboardView
     }
 ]
