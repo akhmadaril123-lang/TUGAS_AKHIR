@@ -8,8 +8,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "db-tugas-akhir",
-      "database_id": "'local-dev-db'",
+      "database_name": "pencarian-barang",
+      "database_id": "cec64694-53b6-4aa5-a2cf-15325138734c",
       "migrations_dir": "drizzle"
     }
   ]
