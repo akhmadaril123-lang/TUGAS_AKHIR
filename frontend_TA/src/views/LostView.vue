@@ -56,8 +56,8 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import Navbar from '../components/Navbar.vue'
-import ItemCard from '../components/ItemCard.vue'
+import Navbar from '../componens/Navbar.vue'
+import ItemCard from '../componens/ItemCard.vue'
 
 interface Item {
   id: number
