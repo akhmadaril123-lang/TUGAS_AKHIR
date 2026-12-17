@@ -7,6 +7,7 @@ export const reports = sqliteTable('reports', {
   description: text('description'),
   category: text('category').notNull(),
   location: text('location'),
+  date: text('date'),
   contact: text('contact'),
   createdAt: text('created_at').default(sql`CURRENT_TIMESTAMP`),
 });
