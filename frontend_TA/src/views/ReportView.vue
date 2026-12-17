@@ -3,13 +3,13 @@
   <div class="report-page">
     <Navbar />
 
-    <main class="report-container">
+    <main class="report-container">   
       <div class="report-header">
         <h1>Laporkan Barang</h1>
         <p>Isi formulir berikut untuk melaporkan barang hilang atau ditemukan.</p>
       </div>
 
-      <form class="report-form">
+      <form class="report-form" @submit.prevent="handleSubmit">
 
         <div class="form-group">
           <label>Jenis Laporan</label>
@@ -79,23 +79,10 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import Navbar from '../componens/Navbar.vue'
-// import {onMounted, ref } from 'vue'
-// import { getItems, createItem, type Item } from '../api.ts'
 
-// const items = ref<Item[]>([])
-// const errorMessage = ref('')
-
-// onMounted(async () => {
-//   try {
-//     items.value = await getItems()
-//   } catch (error) {
-//     errorMessage.value =
-//       error instanceof Error ? error.message : 'Gagal memuat data'
-//   }
-// })
-
+const isSubmitting = ref(false)
 
 const form = reactive({
   type: '',
@@ -106,22 +93,41 @@ const form = reactive({
   contact: ''
 })
 
-// async function submitReport() {
-//   try {
-//     await createItem({
-//       name: form.name,
-//       location: form.location,
-//       date: form.date,
-//       type: form.type as 'lost' | 'found',
-//       description: form.description,
-//       contact: form.contact
-//     })
+const handleSubmit = async () => {
+  isSubmitting.value = true
+  try {
+    const res = await fetch('/api/reports', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        category: form.type,
+        title: form.name,
+        location: form.location,
+        date: form.date,
+        description: form.description,
+        contact: form.contact
+      })
+    })
 
-//     alert('Laporan berhasil dikirim!')
-//   } catch (error) {
-//     alert(error instanceof Error ? error.message : 'Gagal mengirim laporan')
-//   }
-// }
+    if (res.ok) {
+      alert('Laporan berhasil disimpan!')
+      form.type = ''
+      form.name = ''
+      form.location = ''
+      form.date = ''
+      form.description = ''
+      form.contact = ''
+    } else {
+      const err = (await res.json().catch(() => ({}))) as { error?: string };
+      alert('Gagal menyimpan: ' + (err.error || res.status));
+    }
+  } catch (error) {
+    console.error(error)
+    alert('Terjadi kesalahan koneksi ke server.')
+  } finally {
+    isSubmitting.value = false
+  }
+}
 </script>
 
 <style scoped>
