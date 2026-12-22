@@ -65,6 +65,13 @@ function isAuthenticated(): boolean {
 }
 
 router.beforeEach((to) => {
+  if (to.name === 'home' && !isAuthenticated()) {
+    return {
+      name: 'login',
+      query: { redirect: to.fullPath }
+    }
+  }
+
   if (to.meta.requiresAuth && !isAuthenticated()) {
     return {
       name: 'login',
