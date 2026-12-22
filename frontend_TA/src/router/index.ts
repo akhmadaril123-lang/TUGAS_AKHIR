@@ -10,7 +10,7 @@ import LostView from '@/views/LostView.vue'
 const routes = [
     {
     path: '/',
-    component: HomeView
+    component: LoginView
   },
   {
     path: '/lost',

@@ -1,7 +1,6 @@
 
 <template>
   <div class="login-page">
-    <Navbar />
 
     <main class="login-container">
       <div class="login-card">
@@ -70,7 +69,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import Navbar from '../componens/Navbar.vue'
 
 const router = useRouter()
 
