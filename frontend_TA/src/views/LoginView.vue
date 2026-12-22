@@ -46,8 +46,8 @@
             </a>
           </div>
 
-          <button type="submit" class="login-btn">
-            Login
+          <button type="submit" class="login-btn" :disabled="isSubmitting">
+            {{ isSubmitting ? 'Memeriksa...' : 'Login' }}
           </button>
 
         </form>
@@ -75,14 +75,51 @@ const router = useRouter()
 const email = ref('')
 const password = ref('')
 const rememberMe = ref(false)
+const isSubmitting = ref(false)
 
-function handleLogin() {
-  alert('Tampilan login berhasil digunakan. Sistem autentikasi belum terhubung.')
+async function handleLogin() {
+  isSubmitting.value = true
 
-  console.log({
-    email: email.value,
-    rememberMe: rememberMe.value
-  })
+  try {
+    const response = await fetch('/api/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        email: email.value,
+        password: password.value
+      })
+    })
+
+    const data = await response.json() as {
+      error?: string
+      message?: string
+      user?: {
+        id: number
+        name: string
+        email: string
+        phone: string
+      }
+    }
+
+    if (!response.ok) {
+      alert(data.error || 'Login gagal.')
+      return
+    }
+
+    if (data.user) {
+      const storage = rememberMe.value ? localStorage : sessionStorage
+      storage.setItem('findit_user', JSON.stringify(data.user))
+    }
+
+    alert(data.message || 'Login berhasil.')
+    router.push('/dashboard')
+  } catch {
+    alert('Tidak dapat terhubung ke server.')
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 function showForgotPassword() {
@@ -193,6 +230,11 @@ function showForgotPassword() {
 
 .login-btn:hover {
   background: #1d4ed8;
+}
+
+.login-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .divider {

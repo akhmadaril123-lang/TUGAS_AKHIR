@@ -78,8 +78,8 @@
             </span>
           </div>
 
-          <button type="submit" class="register-btn">
-            Daftar Sekarang
+          <button type="submit" class="register-btn" :disabled="isSubmitting">
+            {{ isSubmitting ? 'Menyimpan...' : 'Daftar Sekarang' }}
           </button>
 
         </form>
@@ -97,7 +97,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Navbar from '../componens/Navbar.vue'
 
@@ -112,7 +112,9 @@ const form = reactive({
   agree: false
 })
 
-function handleRegister() {
+const isSubmitting = ref(false)
+
+async function handleRegister() {
   if (form.password !== form.confirmPassword) {
     alert('Konfirmasi password tidak cocok!')
     return
@@ -123,15 +125,39 @@ function handleRegister() {
     return
   }
 
-  alert('Pendaftaran berhasil disimulasikan!')
+  isSubmitting.value = true
 
-  console.log('Data pendaftaran:', {
-    name: form.name,
-    email: form.email,
-    phone: form.phone
-  })
+  try {
+    const response = await fetch('/api/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        password: form.password
+      })
+    })
 
-  router.push('/login')
+    const data = await response.json() as {
+      error?: string
+      message?: string
+    }
+
+    if (!response.ok) {
+      alert(data.error || 'Pendaftaran gagal.')
+      return
+    }
+
+    alert(data.message || 'Pendaftaran berhasil.')
+    router.push('/login')
+  } catch {
+    alert('Tidak dapat terhubung ke server.')
+  } finally {
+    isSubmitting.value = false
+  }
 }
 </script>
 
@@ -232,6 +258,11 @@ function handleRegister() {
 
 .register-btn:hover {
   background: #1d4ed8;
+}
+
+.register-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .login-text {
