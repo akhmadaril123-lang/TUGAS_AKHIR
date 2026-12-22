@@ -68,9 +68,10 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 const router = useRouter()
+const route = useRoute()
 
 const email = ref('')
 const password = ref('')
@@ -114,7 +115,16 @@ async function handleLogin() {
     }
 
     alert(data.message || 'Login berhasil.')
-    router.push('/dashboard')
+
+    const redirect = route.query.redirect
+    const destination =
+      typeof redirect === 'string' &&
+      redirect.startsWith('/') &&
+      !redirect.startsWith('//')
+        ? redirect
+        : '/dashboard'
+
+    router.push(destination)
   } catch {
     alert('Tidak dapat terhubung ke server.')
   } finally {

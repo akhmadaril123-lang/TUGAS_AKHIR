@@ -1,4 +1,4 @@
-import {createRouter, createWebHistory} from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import FoundView from '../views/FoundView.vue'
 import LoginView from '../views/LoginView.vue'
@@ -8,39 +8,73 @@ import DashboardView from '../views/DashboardView.vue'
 import LostView from '@/views/LostView.vue'
 
 const routes = [
-    {
+  {
     path: '/',
-    component: LoginView
+    name: 'home',
+    component: HomeView
   },
   {
     path: '/lost',
+    name: 'lost',
     component: LostView
   },
   {
     path: '/found',
+    name: 'found',
     component: FoundView
   },
   {
     path: '/login',
-    component: LoginView
+    name: 'login',
+    component: LoginView,
+    meta: { guestOnly: true }
   },
   {
     path: '/register',
-    component: RegisterView
+    name: 'register',
+    component: RegisterView,
+    meta: { guestOnly: true }
   },
   {
     path: '/report',
+    name: 'report',
     component: ReportView
   },
   {
     path: '/dashboard',
-    component: DashboardView
+    name: 'dashboard',
+    component: DashboardView,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: { name: 'home' }
   }
 ]
 
 const router = createRouter({
-    history: createWebHistory(),
-    routes
+  history: createWebHistory(),
+  routes
+})
+
+function isAuthenticated(): boolean {
+  return Boolean(
+    localStorage.getItem('findit_user') ||
+    sessionStorage.getItem('findit_user')
+  )
+}
+
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !isAuthenticated()) {
+    return {
+      name: 'login',
+      query: { redirect: to.fullPath }
+    }
+  }
+
+  if (to.meta.guestOnly && isAuthenticated()) {
+    return { name: 'dashboard' }
+  }
 })
 
 export default router
