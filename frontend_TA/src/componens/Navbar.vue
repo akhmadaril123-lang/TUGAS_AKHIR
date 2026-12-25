@@ -17,7 +17,7 @@
                 <RouterLink to="/login" class="login-btn">
                     Login
                 </RouterLink>
-                <RouterLink to ="/" class = report-btn>
+                <RouterLink to="/report" class="report-btn">
                     +Laporkan Barang
                 </RouterLink>
             </div> -->

@@ -80,9 +80,11 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import Navbar from '../componens/Navbar.vue'
 
 const isSubmitting = ref(false)
+const router = useRouter()
 
 const form = reactive({
   type: '',
@@ -117,6 +119,7 @@ const handleSubmit = async () => {
       form.date = ''
       form.description = ''
       form.contact = ''
+      await router.push({ name: 'home' })
     } else {
       const err = (await res.json().catch(() => ({}))) as { error?: string };
       alert('Gagal menyimpan: ' + (err.error || res.status));

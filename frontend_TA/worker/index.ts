@@ -88,6 +88,7 @@ app.post('/api/reports', async (c) => {
       description: body.description || '',
       category: body.category,
       location: body.location || '',
+      date: body.date || '',
       contact: body.contact || '',
     })
     .returning();

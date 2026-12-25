@@ -30,6 +30,8 @@
         </section>
 
         <section class=" item-section">
+            <p v-if="fetchError" class="fetch-error">{{ fetchError }}</p>
+
             <div class="section heading">
 
                 <div>
@@ -57,7 +59,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import navbar from '../componens/Navbar.vue'
 import ItemCard from '../componens/ItemCard.vue'
 
@@ -72,8 +74,9 @@ interface Item {
 
 const search = ref('')
 const selectedCategory = ref ('all')
+const fetchError = ref('')
 
-const items: Item[] = [
+const items = ref<Item[]>([
     {
         id: 1,
         name: 'Tumbler',
@@ -122,10 +125,44 @@ const items: Item[] = [
     type: 'found',
     category: 'Aksesoris'
     }
-]
+])
+
+interface ReportResponse {
+    id: number
+    title: string
+    location: string
+    date: string
+    category: string
+}
+
+onMounted(async () => {
+    try {
+        const res = await fetch('/api/reports')
+        if (!res.ok) {
+            throw new Error(`Gagal memuat laporan (${res.status})`)
+        }
+
+        const reports = await res.json() as ReportResponse[]
+        const foundReports = reports
+            .filter(report => report.category === 'found')
+            .map(report => ({
+                id: report.id,
+                name: report.title,
+                location: report.location || '-',
+                date: report.date || '-',
+                type: 'found' as const,
+                category: 'Lainnya'
+            }))
+
+        items.value.push(...foundReports)
+    } catch (error) {
+        console.error(error)
+        fetchError.value = 'Laporan dari database gagal dimuat.'
+    }
+})
 
 const filteredItems = computed(() => {
-    return items.filter(item => {
+    return items.value.filter(item => {
         const keyword = search.value.toLowerCase()
 
         const matchSearch =
@@ -199,6 +236,11 @@ const filteredItems = computed(() => {
 
 .section-heading {
   margin-bottom: 22px;
+}
+
+.fetch-error {
+  color: #dc2626;
+  margin-bottom: 16px;
 }
 
 .section-heading h2 {
