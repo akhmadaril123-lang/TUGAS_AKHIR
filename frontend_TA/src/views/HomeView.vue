@@ -7,7 +7,7 @@
 
             <section class="hero">
                 <div class="hero-content">
-                    <span class="tag">Lost & Found Platform</span>
+                    <span class="tag">Pencarian Barang Hilang</span>
 
                     <h1>
                         Kehilangan Sesuatu?
