@@ -76,7 +76,7 @@
             </section>
         </main>
         <footer>
-            <p>© 2026 FindIt - Lost and Found Platform</p>
+            <p>© 2026 FindIt - Pencarian Barang Hilang Platform</p>
         </footer>
     </div>
 </template>

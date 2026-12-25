@@ -1,7 +1,7 @@
 <template>
     <div class="dashboard">
         <h1 class="h1">Dashboard FindIt</h1>
-        <p>selamat datang di dashboard Lost And Found</p>
+        <p>selamat datang di dashboard Pencarian Barang Hilang</p>
 
         <button type="button" @click="handleLogout">
             Logout

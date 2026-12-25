@@ -1,7 +1,7 @@
 <template>
     <footer class="footer">
         <div class="footer-content">
-            <h2>Lost and Found</h2>
+            <h2>Pencarian Barang Hilang</h2>
             <p>
                 Platform pencarian barang hilang dan ditemukan in UYP
             </p>

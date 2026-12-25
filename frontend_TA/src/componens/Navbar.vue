@@ -4,7 +4,7 @@
         <div class="nav-container">
             <Routerlink to ="/" class="logo">
                 <span class="logo-icon">🔎</span>
-                Lost and Found
+                Pencarian Barang Hilang
             </Routerlink>
 
             <div class="nav-links">
