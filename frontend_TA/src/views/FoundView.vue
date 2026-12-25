@@ -135,6 +135,21 @@ interface ReportResponse {
     category: string
 }
 
+const formatDate = (date: string) => {
+    const [year, month, day] = date.split('-')
+    const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ]
+    const monthIndex = Number(month) - 1
+
+    if (!year || !day || !monthNames[monthIndex]) {
+        return date
+    }
+
+    return `${day} ${monthNames[monthIndex]} ${year}`
+}
+
 onMounted(async () => {
     try {
         const res = await fetch('/api/reports')
@@ -149,7 +164,7 @@ onMounted(async () => {
                 id: report.id,
                 name: report.title,
                 location: report.location || '-',
-                date: report.date || '-',
+                date: report.date ? formatDate(report.date) : '-',
                 type: 'found' as const,
                 category: 'Lainnya'
             }))
