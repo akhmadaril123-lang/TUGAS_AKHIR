@@ -13,14 +13,14 @@
                 <RouterLink to="/found">Barang Ditemukan</RouterLink>
             </div>
 
-            <div class="nav-actions">
+            <!-- <div class="nav-actions">
                 <RouterLink to="/login" class="login-btn">
                     Login
                 </RouterLink>
                 <RouterLink to ="/" class = report-btn>
                     +Laporkan Barang
                 </RouterLink>
-            </div>
+            </div> -->
         </div>
     </nav>
 </template>
