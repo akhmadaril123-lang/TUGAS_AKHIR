@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import navbar from '../componens/Navbar.vue'
+import Navbar from '../componens/Navbar.vue'
 import ItemCard from '../componens/ItemCard.vue'
 
 interface Item {
