@@ -96,6 +96,10 @@ interface Item {
 }
 
 interface ReportResponse {
+    id: number
+    title: string
+    location: string
+    date: string
     category: string
 }
 
@@ -123,33 +127,34 @@ onMounted(async () => {
             returnedItems: reports.filter(report => report.category === 'returned').length
         }
         statsLoaded.value = true
+
+        items.value = reports.slice(0, 3).map(report => ({
+            id: report.id,
+            name: report.title,
+            location: report.location || '-',
+            date: report.date ? formatDate(report.date) : '-',
+            type: report.category === 'found' ? 'found' : 'lost'
+        }))
     } catch (error) {
         console.error(error)
         statsError.value = 'Statistik dari database gagal dimuat.'
     }
 })
 
-const items: Item[] = [
-    {
-    id: 1,
-    name: 'Dompet Hitam',
-    location: 'Area Parkir Kampus',
-    date: '1 Desember 2026',
-    type: 'lost'
-  },
-  {
-    id: 2,
-    name: 'Botol Minum',
-    location: 'Perpustakaan',
-    date: '2 Desember 2026',
-    type: 'found'
-  },
-  {
-    id: 3,
-    name: 'Earphone Wireless',
-    location: 'Ruang Kelas',
-    date: '2 Desember 2026',
-    type: 'lost'
-  }
-]
+const items = ref<Item[]>([])
+
+const formatDate = (date: string) => {
+    const [year, month, day] = date.split('-')
+    const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ]
+    const monthIndex = Number(month) - 1
+
+    if (!year || !day || !monthNames[monthIndex]) {
+        return date
+    }
+
+    return `${day} ${monthNames[monthIndex]} ${year}`
+}
 </script>
