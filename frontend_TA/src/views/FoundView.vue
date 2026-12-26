@@ -76,56 +76,7 @@ const search = ref('')
 const selectedCategory = ref ('all')
 const fetchError = ref('')
 
-const items = ref<Item[]>([
-    {
-        id: 1,
-        name: 'Tumbler',
-        location: 'Perpustakaan Kampus',
-        date: '2 Desember 2006',
-        type: 'found',
-        category: 'Lainnya'
-    },
-    {
-        id: 2,
-        name: 'Earphone Bluethooth',
-        location: 'Ruang kelas',
-        date: '2 Desember 2006',
-        type: 'found',
-        category: 'Elektronik'
-    },
-    {
-        id: 3,
-        name: 'Jam Tangan',
-        location: 'Area Parkir',
-        date: '4 Desember 2006',
-        type: 'found',
-        category: 'Aksesoris'
-    },
-    {
-    id: 4,
-    name: 'Flashdisk',
-    location: 'Laboratorium Komputer',
-    date: '3 Desember 2026',
-    type: 'found',
-    category: 'Elektronik'
-    },
-    {
-    id: 5,
-    name: 'Payung Hitam',
-    location: 'Aula Kampus',
-    date: '7 Desember 2026',
-    type: 'found',
-    category: 'Lainnya'
-    },
-    {
-    id: 6,
-    name: 'Dompet Cokelat',
-    location: 'Kantin Kampus',
-    date: '5 Desember 2026',
-    type: 'found',
-    category: 'Aksesoris'
-    }
-])
+const items = ref<Item[]>([])
 
 interface ReportResponse {
     id: number
