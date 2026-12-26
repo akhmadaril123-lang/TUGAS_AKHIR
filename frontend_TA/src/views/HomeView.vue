@@ -47,10 +47,10 @@
                     <p>Barang ditemukan</p>
                 </div>
 
-                <div>
+                <!-- <div>
                     <h2>{{ statsLoaded ? stats.returnedItems : '—' }}</h2>
                     <p>Barang dikembalikan</p>
-                </div>
+                </div> -->
             </section>
             <p v-if="statsError" class="stats-error">{{ statsError }}</p>
 <!-- laporan barang -->
