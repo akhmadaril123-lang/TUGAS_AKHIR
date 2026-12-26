@@ -29,6 +29,8 @@
       </section>
 
       <section class="items-section">
+        <p v-if="fetchError" class="fetch-error">{{ fetchError }}</p>
+
         <div class="section-heading">
           <div>
             <h2>Daftar Barang Hilang</h2>
@@ -55,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import Navbar from '../componens/Navbar.vue'
 import ItemCard from '../componens/ItemCard.vue'
 
@@ -70,60 +72,60 @@ interface Item {
 
 const search = ref('')
 const selectedCategory = ref('all')
+const fetchError = ref('')
 
-const items: Item[] = [
-  {
-    id: 1,
-    name: 'Dompet Hitam',
-    location: 'Area Parkir Kampus',
-    date: '1 Desember 2026',
-    type: 'lost',
-    category: 'Aksesoris'
-  },
-  {
-    id: 2,
-    name: 'Laptop ASUS',
-    location: 'Ruang Kelas',
-    date: '2 Desember 2026',
-    type: 'lost',
-    category: 'Elektronik'
-  },
-  {
-    id: 3,
-    name: 'Tas Ransel',
-    location: 'Perpustakaan',
-    date: '2 Desember 2026',
-    type: 'lost',
-    category: 'Lainnya'
-  },
-  {
-    id: 4,
-    name: 'Handphone',
-    location: 'Kantin Kampus',
-    date: '3 Desember 2026',
-    type: 'lost',
-    category: 'Elektronik'
-  },
-  {
-    id: 5,
-    name: 'Jam Tangan',
-    location: 'Halaman Kampus',
-    date: '3 Desember 2026',
-    type: 'lost',
-    category: 'Aksesoris'
-  },
-  {
-    id: 6,
-    name: 'Flashdisk',
-    location: 'Laboratorium',
-    date: '3 Desember 2026',
-    type: 'lost',
-    category: 'Elektronik'
+const items = ref<Item[]>([])
+
+interface ReportResponse {
+  id: number
+  title: string
+  location: string
+  date: string
+  category: string
+}
+
+const formatDate = (date: string) => {
+  const [year, month, day] = date.split('-')
+  const monthNames = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ]
+  const monthIndex = Number(month) - 1
+
+  if (!year || !day || !monthNames[monthIndex]) {
+    return date
   }
-]
+
+  return `${day} ${monthNames[monthIndex]} ${year}`
+}
+
+onMounted(async () => {
+  try {
+    const response = await fetch('/api/reports')
+
+    if (!response.ok) {
+      throw new Error(`Gagal memuat laporan (${response.status})`)
+    }
+
+    const reports = await response.json() as ReportResponse[]
+    items.value = reports
+      .filter(report => report.category === 'lost')
+      .map(report => ({
+        id: report.id,
+        name: report.title,
+        location: report.location || '-',
+        date: report.date ? formatDate(report.date) : '-',
+        type: 'lost' as const,
+        category: 'Lainnya'
+      }))
+  } catch (error) {
+    console.error(error)
+    fetchError.value = 'Laporan dari database gagal dimuat.'
+  }
+})
 
 const filteredItems = computed(() => {
-  return items.filter(item => {
+  return items.value.filter(item => {
     const keyword = search.value.toLowerCase()
 
     const matchSearch =
