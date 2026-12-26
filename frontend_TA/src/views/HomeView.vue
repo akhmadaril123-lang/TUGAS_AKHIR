@@ -38,20 +38,21 @@
             
             <section class="stats">
                 <div>
-                    <h2>120+</h2>
+                    <h2>{{ statsLoaded ? stats.totalReports : '—' }}</h2>
                     <p>Total Laporan</p>
                 </div>
 
                 <div>
-                    <h2>75+</h2>
+                    <h2>{{ statsLoaded ? stats.foundItems : '—' }}</h2>
                     <p>Barang ditemukan</p>
                 </div>
 
                 <div>
-                    <h2>45+</h2>
+                    <h2>{{ statsLoaded ? stats.returnedItems : '—' }}</h2>
                     <p>Barang dikembalikan</p>
                 </div>
             </section>
+            <p v-if="statsError" class="stats-error">{{ statsError }}</p>
 <!-- laporan barang -->
             <section class="item-section">
                 <div class="section-heading">
@@ -82,6 +83,7 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import Navbar from '../componens/Navbar.vue'
 import ItemCard from '../componens/ItemCard.vue'
 
@@ -92,6 +94,40 @@ interface Item {
     date: string
     type: 'lost' | 'found'
 }
+
+interface ReportResponse {
+    category: string
+}
+
+const stats = ref({
+    totalReports: 0,
+    foundItems: 0,
+    returnedItems: 0
+})
+const statsLoaded = ref(false)
+const statsError = ref('')
+
+onMounted(async () => {
+    try {
+        const response = await fetch('/api/reports')
+
+        if (!response.ok) {
+            throw new Error(`Gagal memuat statistik (${response.status})`)
+        }
+
+        const reports = await response.json() as ReportResponse[]
+
+        stats.value = {
+            totalReports: reports.length,
+            foundItems: reports.filter(report => report.category === 'found').length,
+            returnedItems: reports.filter(report => report.category === 'returned').length
+        }
+        statsLoaded.value = true
+    } catch (error) {
+        console.error(error)
+        statsError.value = 'Statistik dari database gagal dimuat.'
+    }
+})
 
 const items: Item[] = [
     {
